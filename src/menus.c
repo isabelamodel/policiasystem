@@ -1,0 +1,71 @@
+#include "../include/menus.h"
+#include <stdio.h>
+
+int menu_principal()
+{
+    int opcao;
+
+    printf("---------------------------------\n");
+    printf("PoliciaSystem - (Versão 03.12I02)");
+    printf("---------------------------------\n");
+    printf("1.Viaturas\n");
+    printf("2.Ocorrências\n");
+    printf("3.Atendimento\n");
+    printf("0.Encerrar programa\n");
+    printf("Selecione uma opção\n");
+    printf("::: ");
+    scanf("%i", &opcao);
+
+    return opcao;
+}
+
+int menu_viaturas()
+{
+    int opcao;
+
+    printf(">>> MENU DE VIATURAS <<<");
+    printf("1.Cadastrar viatura\n");
+    printf("2.Listar todas as viaturas\n");
+    printf("3.Listar viaturas ativas\n");
+    printf("4.Listar viaturas por modelo\n");
+    printf("5.Dar baixa em uma viatura\n");
+    printf("6.Consultar viatura pelo id\n");
+    printf("0.Voltar ao menu principal\n");
+    printf("Selecione uma opção\n");
+    printf("::: ");
+    scanf("%i", &opcao);
+
+    return opcao;
+}
+
+int menu_ocorrencias()
+{
+    int opcao;
+
+    printf(">>> MENU DE OCORRÊNCIAS <<<\n");
+    printf("1.Cadastrar ocorrência\n");
+    printf("2.Listar todas as ocorrências\n");
+    printf("3.Listar ocorrências atendidas\n");
+    printf("4.Listar ocorrências pendentes\n");
+    printf("5.Consultar ocorrência por id\n");
+    printf("6.Consultar ocorrência por tipo\n");
+    printf("0.Voltar ao menu principal\n");
+    printf("::: ");
+    scanf("%i", &opcao);
+
+    return opcao;
+}
+
+int menu_atendimento()
+{
+    int opcao;
+
+    printf(">>> MENU DE ATENDIMENTO <<<\n");
+    printf("1.Atender uma ocorrência pendente\n");
+    printf("2.Listar ocorrências atendidas por uma determinada viatura\n");
+    printf("3.Listar ocorrências atendidas por tipo\n");
+    printf("4.Listar ocorrências atendidas por intervalo de data\n");
+    printf("0.Voltar ao menu principal\n");
+    printf("::: ");
+    scanf("%i", &opcao);
+}
