@@ -6,7 +6,7 @@ int menu_principal()
     int opcao;
 
     printf("---------------------------------\n");
-    printf("PoliciaSystem - (Versão 03.12I02)");
+    printf("PoliciaSystem - (Versão 03.12I02)\n");
     printf("---------------------------------\n");
     printf("1.Viaturas\n");
     printf("2.Ocorrências\n");
@@ -23,7 +23,7 @@ int menu_viaturas()
 {
     int opcao;
 
-    printf(">>> MENU DE VIATURAS <<<");
+    printf(">>> MENU DE VIATURAS <<<\n");
     printf("1.Cadastrar viatura\n");
     printf("2.Listar todas as viaturas\n");
     printf("3.Listar viaturas ativas\n");
@@ -68,4 +68,6 @@ int menu_atendimento()
     printf("0.Voltar ao menu principal\n");
     printf("::: ");
     scanf("%i", &opcao);
+
+    return opcao;
 }

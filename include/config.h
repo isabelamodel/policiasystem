@@ -1,0 +1,11 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define STATUS_PENDENTE "PENDENTE"
+#define STATUS_ATENDIDA "ATENDIDA"
+
+#define STATUS_ATIVA    "ATIVA"
+#define STATUS_BAIXADA  "BAIXADA"
+
+
+#endif
