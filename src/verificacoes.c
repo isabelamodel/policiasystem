@@ -1,0 +1,68 @@
+#include "../include/verificacoes.h"
+#include <stdint.h>
+#include <stdio.h>
+
+int verificacao_id_repetido_viatura(controle_lista_viatura_t *lista, int id)
+{
+    no_viatura_t *atual = lista->primeiro;
+
+    while (atual != NULL) {
+        if (atual->viatura.id == id) return 1;
+
+        atual = atual->prox;
+    }
+
+    return 0;
+}
+
+int verificacao_id_repetido_ocorrencia(controle_lista_ocorrencia_t *lista, int id)
+{
+    no_ocorrencia_t *atual = lista->primeiro;
+
+    while (atual != NULL) {
+        if (atual->ocorrencia.id == id) return 1;
+
+        atual = atual->prox;
+    }
+
+    return 0;
+}
+
+int verificacao_status()
+{
+
+}
+
+int verificao_data(int dia, int mes, int ano)
+{
+    int max_dias;
+
+    //Impõe limite para o usuário não digitar dia, mês ou ano inexistente
+    if (ano < 1 || mes < 1 || mes > 12 || dia < 1) {
+        return 0;
+    }
+    //Verifica se o ano é bissexto (fevereiro com 29 dias) ou normal (fevereiro com 28 dias)
+    if (mes == 2) {
+        if (ano % 400 == 0 || (ano % 4 == 0 && ano % 100 != 0)) {
+            max_dias = 29;
+        }
+        else {
+            max_dias = 28;
+        }
+    }
+    //Verifica se o usuário não digitou 31 dias para meses com 30 dias
+    else if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+        max_dias = 30;
+    }
+    else {
+        max_dias = 31;
+    }
+
+    if (dia > max_dias) {
+        return 0;
+    }
+
+    return 1;
+    //Função devolve 1 quando a data é válida e 0 quando é uma data inválida
+
+}

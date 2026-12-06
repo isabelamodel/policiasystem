@@ -15,6 +15,7 @@ int menu_principal()
     printf("Selecione uma opção\n");
     printf("::: ");
     scanf("%i", &opcao);
+    getchar();
 
     return opcao;
 }
@@ -23,7 +24,9 @@ int menu_viaturas()
 {
     int opcao;
 
+    printf("------------------------\n");
     printf(">>> MENU DE VIATURAS <<<\n");
+    printf("------------------------\n");
     printf("1.Cadastrar viatura\n");
     printf("2.Listar todas as viaturas\n");
     printf("3.Listar viaturas ativas\n");
@@ -34,6 +37,7 @@ int menu_viaturas()
     printf("Selecione uma opção\n");
     printf("::: ");
     scanf("%i", &opcao);
+    getchar();
 
     return opcao;
 }
@@ -42,7 +46,9 @@ int menu_ocorrencias()
 {
     int opcao;
 
+    printf("---------------------------\n");
     printf(">>> MENU DE OCORRÊNCIAS <<<\n");
+    printf("---------------------------\n");
     printf("1.Cadastrar ocorrência\n");
     printf("2.Listar todas as ocorrências\n");
     printf("3.Listar ocorrências atendidas\n");
@@ -52,6 +58,7 @@ int menu_ocorrencias()
     printf("0.Voltar ao menu principal\n");
     printf("::: ");
     scanf("%i", &opcao);
+    getchar();
 
     return opcao;
 }
@@ -60,7 +67,9 @@ int menu_atendimento()
 {
     int opcao;
 
+    printf("---------------------------\n");
     printf(">>> MENU DE ATENDIMENTO <<<\n");
+    printf("---------------------------\n");
     printf("1.Atender uma ocorrência pendente\n");
     printf("2.Listar ocorrências atendidas por uma determinada viatura\n");
     printf("3.Listar ocorrências atendidas por tipo\n");
@@ -68,6 +77,7 @@ int menu_atendimento()
     printf("0.Voltar ao menu principal\n");
     printf("::: ");
     scanf("%i", &opcao);
+    getchar();
 
     return opcao;
 }

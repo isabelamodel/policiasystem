@@ -16,7 +16,7 @@ typedef struct viatura {
     string modelo;
     int ano_fabricacao;
     float valor_aquisicao;
-    bool status;
+    int status;
 } viatura_t;
 
 typedef struct data{

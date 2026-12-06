@@ -1,5 +1,8 @@
 #include "../include/listas.h"
+#include "../include/verificacoes.h"
+#include "../include/utils.h"
 #include <stdlib.h> 
+#include <stdio.h>
 
 void inicializar_lista_viaturas(controle_lista_viatura_t *viaturas)
 {
@@ -35,4 +38,118 @@ no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia)
     novo_no->prox = NULL;
 
     return novo_no;
+}
+
+viatura_t criar_nova_viatura(controle_lista_viatura_t *lista)
+{
+    viatura_t viatura;
+    int id;
+
+    printf("--> INCLUSÃO DE VIATURA <--\n");
+    
+    do {
+        printf("ID da viatura............: ");
+        scanf("%hhu", &viatura.id);
+        getchar();
+
+        id = verificacao_id_repetido_viatura(lista, viatura.id);
+
+        if (id) printf("ID já cadastrado, digite outro.\n");
+
+    } while (id);
+
+    printf("Tipo (carro ou moto).....: ");
+    fgets(viatura.tipo, T_STR, stdin);
+    retirar_enter(viatura.tipo);
+    tornar_maiuscula(viatura.tipo);
+
+    printf("Fabricante...............: ");
+    fgets(viatura.fabricante, T_STR, stdin);
+    retirar_enter(viatura.fabricante);
+    tornar_maiuscula(viatura.fabricante);
+
+    printf("Modelo...................: ");
+    fgets(viatura.modelo, T_STR, stdin);
+    retirar_enter(viatura.modelo);
+    tornar_maiuscula(viatura.modelo);
+
+    printf("Ano de fabricação........: ");
+    scanf("%i", &viatura.ano_fabricacao);
+
+    printf("Valor de aquisição.......: ");
+    scanf("%f", &viatura.valor_aquisicao);
+    getchar();
+
+    //Define a viatura como ativa
+    viatura.status = 1;
+
+    printf("Viatura cadastrada com sucesso!\n");
+
+    return viatura;
+}
+
+ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencia_t *lista)
+{
+    ocorrencia_t ocorrencia;
+    int id, data;
+
+    printf("--> INCLUSÃO DE OCORRÊNCIA <--\n");
+    do {
+        printf("ID da ocorrência..........: ");
+        scanf("%hhu", &ocorrencia.id);
+        getchar();
+        id = verificacao_id_repetido_ocorrencia(lista, ocorrencia.id);
+
+        if (id) printf("ID já cadastrado, digite outro.\n");
+            
+    } while (id);
+
+    printf("Tipo (Assalto, Latrocínio, "
+            "Roubo, Furto, Acidente de trânsito, "
+            "Outro): ");
+    fgets(ocorrencia.tipo, T_STR, stdin);
+    retirar_enter(ocorrencia.tipo);
+    tornar_maiuscula(ocorrencia.tipo);
+
+    do {
+        printf("Digite a data (DD/MM/AAAA)..: ");
+        scanf("%d/%d/%d", &ocorrencia.data.dia, &ocorrencia.data.mes, &ocorrencia.data.ano);
+        data = verificao_data(ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
+        if (!data) printf("Data inválida! Digite novamente.\n");
+
+    } while (!data);
+
+    printf("Autor da ocorrência.............: ");
+    fgets(ocorrencia.autor, T_STR, stdin);
+    retirar_enter(ocorrencia.autor);
+    tornar_maiuscula(ocorrencia.autor);
+
+    //Define a ocorrência como pendente
+    ocorrencia.status = 1;
+
+    printf("Ocorrência cadastrada com sucesso!\n");    
+
+    return ocorrencia;
+}
+
+void inserir_no_viatura_lista(controle_lista_viatura_t *aux, no_viatura_t *no_viatura)
+{
+    if (!aux->primeiro && !aux->ultimo) {
+        aux->primeiro = aux->ultimo = no_viatura;
+    }
+    else {
+        aux->ultimo->prox = no_viatura; //coloca o novo nó após o antigo ultimo
+        aux->ultimo = no_viatura; // faz com que o ponteiro ultimo aponte para o ultimo nó inserido
+    }
+}
+
+void inserir_no_ocorrencia_lista(controle_lista_ocorrencia_t *aux, no_ocorrencia_t *no_ocorrencia)
+{
+     if (!aux->primeiro && !aux->ultimo) { //verifica se a lista está vazia
+        aux->primeiro = aux->ultimo = no_ocorrencia; //se está vazia, insere o novo nó e faz com que os ponteiros primeiro e ultimo apontem para ele.
+    }
+    else { //caso a lista já tenha nós
+        aux->ultimo->prox = no_ocorrencia; //coloca o novo nó após o antigo ultimo
+        aux->ultimo = no_ocorrencia; // faz com que o ponteiro ultimo aponte para o ultimo nó inserido
+    }
 }

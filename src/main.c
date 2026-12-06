@@ -3,6 +3,8 @@
 #include "../include/utils.h"
 #include "../include/verificacoes.h"
 #include "../include/listas.h"
+#include "../include/relatorios.h"
+#include "../include/consultas.h"
 #include <stdio.h>
 
 int main()
@@ -33,12 +35,21 @@ int main()
                 switch (opc_menu_viat) {
 
                     case 1: //cadastrar viatura
+                            limpar_tela();
+                            inserir_no_viatura_lista(&lista_viaturas, novo_no_viatura(criar_nova_viatura(&lista_viaturas)));
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
                     
                     case 2: //listar todas viaturas
+                            limpar_tela();    
+                            listar_viaturas(lista_viaturas.primeiro);
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
                     case 3: //listar viaturas ativas
+                            limpar_tela();    
+                            localizar_viaturas_ativas(lista_viaturas.primeiro);
+                            mostrar_mensagem("Pressione ENTER para continuar");    
                             break;
 
                     case 4: //listar viaturas por modelo

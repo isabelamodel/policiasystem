@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <stdio.h>
 
 void limpar_tela() 
 {
@@ -18,4 +19,10 @@ void tornar_maiuscula(char *str)
 void retirar_enter(char *str)
 {
     *(str+strlen(str)-1) = '\0';
+}
+
+void mostrar_mensagem(char *mensagem)
+{
+    printf("\n*** %s ***\n", mensagem);
+    getchar();
 }
