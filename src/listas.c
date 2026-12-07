@@ -1,6 +1,7 @@
 #include "../include/listas.h"
 #include "../include/verificacoes.h"
 #include "../include/utils.h"
+#include "../include/consultas.h"
 #include <stdlib.h> 
 #include <stdio.h>
 
@@ -43,7 +44,7 @@ no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia)
 viatura_t criar_nova_viatura(controle_lista_viatura_t *lista)
 {
     viatura_t viatura;
-    int id;
+    no_viatura_t *id;
 
     printf("--> INCLUSÃO DE VIATURA <--\n");
     
@@ -52,7 +53,7 @@ viatura_t criar_nova_viatura(controle_lista_viatura_t *lista)
         scanf("%hhu", &viatura.id);
         getchar();
 
-        id = verificacao_id_repetido_viatura(lista, viatura.id);
+        id = localizar_viaturas_id(lista, viatura.id);
 
         if (id) printf("ID já cadastrado, digite outro.\n");
 

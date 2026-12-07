@@ -28,11 +28,6 @@ int verificacao_id_repetido_ocorrencia(controle_lista_ocorrencia_t *lista, int i
     return 0;
 }
 
-int verificacao_status()
-{
-
-}
-
 int verificao_data(int dia, int mes, int ano)
 {
     int max_dias;

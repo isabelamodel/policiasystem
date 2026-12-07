@@ -33,6 +33,8 @@ int menu_viaturas()
     printf("4.Listar viaturas por modelo\n");
     printf("5.Dar baixa em uma viatura\n");
     printf("6.Consultar viatura pelo id\n");
+    printf("7.Exportar dados\n");
+    printf("8.Exluir viatura\n");
     printf("0.Voltar ao menu principal\n");
     printf("Selecione uma opção\n");
     printf("::: ");
@@ -55,6 +57,8 @@ int menu_ocorrencias()
     printf("4.Listar ocorrências pendentes\n");
     printf("5.Consultar ocorrência por id\n");
     printf("6.Consultar ocorrência por tipo\n");
+    printf("7.Exportar dados\n");
+    printf("8.Excluir ocorrência\n");
     printf("0.Voltar ao menu principal\n");
     printf("::: ");
     scanf("%i", &opcao);
@@ -75,6 +79,24 @@ int menu_atendimento()
     printf("3.Listar ocorrências atendidas por tipo\n");
     printf("4.Listar ocorrências atendidas por intervalo de data\n");
     printf("0.Voltar ao menu principal\n");
+    printf("::: ");
+    scanf("%i", &opcao);
+    getchar();
+
+    return opcao;
+}
+
+int menu_exportacao_dados()
+{
+    int opcao;
+
+    printf("-----------------------------------\n");
+    printf(">>> MENU DE EXPORTACAO DE DADOS <<<\n");
+    printf("-----------------------------------\n");
+    printf("1.Exportar dados para .txt\n");
+    printf("2.Exportar dados para .csv\n");
+    printf("3.Exportar dados para .html\n");
+    printf("0.Voltar ao menu anterior\n");
     printf("::: ");
     scanf("%i", &opcao);
     getchar();

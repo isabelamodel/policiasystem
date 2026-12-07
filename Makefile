@@ -5,7 +5,7 @@ INCLUDE = ./include/
 OBJETOS = ./objs/
 PROGRAMA = policiasystem
 
-all: $(SRC)main.c menus.o listas.o utils.o arquivos.o relatorios.o consultas.o verificacoes.o
+all: $(SRC)main.c menus.o listas.o utils.o arquivos.o relatorios.o consultas.o verificacoes.o operacoes.o
 	$(GCC) $(SRC)main.c \
 	$(OBJETOS)menus.o \
 	$(OBJETOS)listas.o \
@@ -14,6 +14,7 @@ all: $(SRC)main.c menus.o listas.o utils.o arquivos.o relatorios.o consultas.o v
 	$(OBJETOS)relatorios.o \
 	$(OBJETOS)consultas.o \
 	$(OBJETOS)verificacoes.o \
+	$(OBJETOS)operacoes.o \
 	-o $(PROGRAMA)
 
 menus.o: $(SRC)menus.c $(INCLUDE)menus.h $(INCLUDE)tipos.h
@@ -36,6 +37,9 @@ consultas.o: $(SRC)consultas.c $(INCLUDE)consultas.h
 
 verificacoes.o: $(SRC)verificacoes.c $(INCLUDE)verificacoes.h $(INCLUDE)tipos.h
 	$(GCC) -c $(SRC)verificacoes.c -o $(OBJETOS)verificacoes.o
+
+operacoes.o: $(SRC)operacoes.c $(INCLUDE)operacoes.h $(INCLUDE)tipos.h
+	$(GCC) -c $(SRC)operacoes.c -o $(OBJETOS)operacoes.o
 
 remover:
 	$(LIMPAR) $(OBJETOS)*
