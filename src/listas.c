@@ -50,7 +50,7 @@ viatura_t criar_nova_viatura(controle_lista_viatura_t *lista)
     
     do {
         printf("ID da viatura............: ");
-        scanf("%hhu", &viatura.id);
+        scanf("%i", &viatura.id);
         getchar();
 
         id = localizar_viaturas_id(lista, viatura.id);
@@ -97,7 +97,7 @@ ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencia_t *lista)
     printf("--> INCLUSÃO DE OCORRÊNCIA <--\n");
     do {
         printf("ID da ocorrência..........: ");
-        scanf("%hhu", &ocorrencia.id);
+        scanf("%i", &ocorrencia.id);
         getchar();
         id = verificacao_id_repetido_ocorrencia(lista, ocorrencia.id);
 

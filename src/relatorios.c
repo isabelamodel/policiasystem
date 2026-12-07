@@ -3,7 +3,7 @@
 
 void mostrar_dados_viatura(viatura_t viatura, FILE *fp)
 {
-    fprintf(fp, "ID.................: %hhu\n", viatura.id);
+    fprintf(fp, "ID.................: %i\n", viatura.id);
     fprintf(fp, "Tipo...............: %s\n", viatura.tipo);
     fprintf(fp, "Fabricante.........: %s\n", viatura.fabricante);
     fprintf(fp, "Modelo.............: %s\n", viatura.modelo);
@@ -16,7 +16,7 @@ void mostrar_dados_viatura(viatura_t viatura, FILE *fp)
 
 void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp)
 {
-    fprintf(fp, "ID.................: %hhu\n", ocorrencia.id);
+    fprintf(fp, "ID.................: %i\n", ocorrencia.id);
     fprintf(fp, "Tipo...............: %s\n", ocorrencia.tipo);
     fprintf(fp, "Data...............: %02d/%02d/%04d\n", ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
     fprintf(fp, "Autor..............: %s\n", ocorrencia.autor);
@@ -26,7 +26,6 @@ void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp)
     }
     printf("\n");
     
-       
 }
 
 void listar_viaturas(no_viatura_t *lista)

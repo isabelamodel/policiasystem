@@ -91,7 +91,7 @@ void exportar_dados_viaturas_csv(no_viatura_t *no_viatura)
     fprintf(fp, "ID; Tipo; Fabricante; Modelo; Ano de fabricação; Valor aquisição; Status\n");
 
     while (no_viatura) {
-        fprintf(fp, "%hhu;", no_viatura->viatura.id);
+        fprintf(fp, "%i;", no_viatura->viatura.id);
         fprintf(fp, "%s;", no_viatura->viatura.tipo);
         fprintf(fp, "%s;", no_viatura->viatura.fabricante);
         fprintf(fp, "%s;", no_viatura->viatura.modelo);
@@ -113,10 +113,10 @@ void exportar_dados_ocorrencias_csv(no_ocorrencia_t *no_ocorrencia)
 
     if (!fp) return;
 
-    fprintf(fp, "ID; Tipo; Data; Autor; Status\n");
+    fprintf(fp, "ID; Tipo; Data; Autor; Status; Viatura\n");
 
     while (no_ocorrencia) {
-        fprintf(fp, "%hhu;", no_ocorrencia->ocorrencia.id);
+        fprintf(fp, "%i;", no_ocorrencia->ocorrencia.id);
         fprintf(fp, "%s;", no_ocorrencia->ocorrencia.tipo);
         fprintf(fp, "%02d/%02d/%04d;", no_ocorrencia->ocorrencia.data.dia, no_ocorrencia->ocorrencia.data.mes, no_ocorrencia->ocorrencia.data.ano);
         fprintf(fp, "%s;", no_ocorrencia->ocorrencia.autor);
@@ -124,7 +124,12 @@ void exportar_dados_ocorrencias_csv(no_ocorrencia_t *no_ocorrencia)
         if (no_ocorrencia->ocorrencia.status == 0) {
             fprintf(fp, "%i;", no_ocorrencia->ocorrencia.viatura_utilizada);
         }
+        else {
+            fprintf(fp, "-");
+        }
+            
 
+        no_ocorrencia = no_ocorrencia->prox;
     }
 
     fclose(fp);
@@ -193,7 +198,7 @@ void exportar_dados_viaturas_html(no_viatura_t *no_viatura)
 
         fprintf(fp, "<tr>");
 
-        fprintf(fp, "<td>%hhu</td>", no_viatura->viatura.id);
+        fprintf(fp, "<td>%i</td>", no_viatura->viatura.id);
         fprintf(fp, "<td>%s</td>", no_viatura->viatura.tipo);
         fprintf(fp, "<td>%s</td>", no_viatura->viatura.fabricante);
         fprintf(fp, "<td>%s</td>", no_viatura->viatura.modelo);
@@ -249,7 +254,7 @@ void exportar_dados_ocorrencias_html(no_ocorrencia_t *no_ocorrencia)
 
         fprintf(fp, "<tr>");
 
-        fprintf(fp, "<td>%hhu</td>", no_ocorrencia->ocorrencia.id);
+        fprintf(fp, "<td>%i</td>", no_ocorrencia->ocorrencia.id);
         fprintf(fp, "<td>%s</td>", no_ocorrencia->ocorrencia.tipo);
         fprintf(fp, "<td>%02d/%02d/%04d</td>", no_ocorrencia->ocorrencia.data.dia, no_ocorrencia->ocorrencia.data.mes, no_ocorrencia->ocorrencia.data.ano);
         fprintf(fp, "<td>%s</td>", no_ocorrencia->ocorrencia.autor);

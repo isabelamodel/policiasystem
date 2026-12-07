@@ -126,13 +126,21 @@ int main()
                             getchar();
                             no = localizar_viaturas_id(&lista_viaturas, id);
                             if (!no) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
-                            else{
+                            else if (verificacao_ocorrencia_atrelada(&lista_ocorrencias, id)){
+                                printf("Não é possivel excluir a viatura.\n");
+                                printf("Há ocorrência(s) atrelada(s) à viatura.\n");
+                            }
+                            else {
                                 excluir_no_viatura(&lista_viaturas, no);
                                 printf("Viatura '%i' excluída com sucesso!\n", id);
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");                           
                             break;        
                 }
+
+                               
+                        
+                           
 
             } while (opc_menu_viat != 0);
 

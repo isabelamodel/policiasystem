@@ -61,3 +61,15 @@ int verificao_data(int dia, int mes, int ano)
     //Função devolve 1 quando a data é válida e 0 quando é uma data inválida
 
 }
+
+int verificacao_ocorrencia_atrelada(controle_lista_ocorrencia_t *lista, int id_viatura)
+{
+    no_ocorrencia_t *aux = NULL;
+
+    for (aux = lista->primeiro; aux != NULL; aux = aux->prox) {
+        if(aux->ocorrencia.status == 0 && 
+           aux->ocorrencia.viatura_utilizada == id_viatura) return 1;
+    }
+
+    return 0;
+}

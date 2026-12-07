@@ -1,16 +1,13 @@
 #ifndef TIPOS_H
 #define TIPOS_H
 
-#include <stdbool.h>
-#include <stdint.h>
-
 #define T_STR 100
 
 typedef char string[T_STR];
 
 //Viatura
 typedef struct viatura {
-    uint8_t id;
+    int id;
     string tipo;
     string fabricante;
     string modelo;
@@ -26,7 +23,7 @@ typedef struct data{
 } data_t;
 
 typedef struct ocorrencia {
-    uint8_t id;
+    int id;
     string tipo;
     data_t data;
     string autor;
