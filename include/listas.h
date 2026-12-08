@@ -9,7 +9,7 @@ void inicializar_lista_ocorrencias(controle_lista_ocorrencia_t *ocorrencias);
 no_viatura_t *novo_no_viatura(viatura_t viatura);
 no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia);
 
-viatura_t criar_nova_viatura(controle_lista_viatura_t *lista);
+viatura_t criar_nova_viatura(no_viatura_t *lista);
 ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencia_t *lista);
 
 void inserir_no_viatura_lista(controle_lista_viatura_t *aux, no_viatura_t *no_viatura);

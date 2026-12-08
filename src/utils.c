@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-#include <stdio.h>
 
 void limpar_tela() 
 {
@@ -25,4 +24,9 @@ void mostrar_mensagem(char *mensagem)
 {
     printf("\n*** %s ***\n", mensagem);
     getchar();
+}
+
+void fechar_arquivo(FILE *fp)
+{
+    if (fp != stdout) fclose(fp);
 }

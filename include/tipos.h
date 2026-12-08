@@ -1,7 +1,7 @@
 #ifndef TIPOS_H
 #define TIPOS_H
 
-#define T_STR 100
+#define T_STR 150
 
 typedef char string[T_STR];
 

@@ -4,17 +4,17 @@
 #include <string.h>
 
 
-void localizar_viaturas_ativas(no_viatura_t *lista)
+void localizar_viaturas_ativas(no_viatura_t *lista, FILE *saida)
 {
-    int flag_achou = 0;
+    if (saida != stdout) {
+        fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");
+    }
 
     for (lista; lista != NULL; lista = lista->prox) {
         if (lista->viatura.status == 1) {
-            flag_achou = 1;
-            mostrar_dados_viatura(lista->viatura, stdout);
+            mostrar_dados_viatura(lista->viatura, saida);
         }
     }
-    if (!flag_achou) printf("Nenhuma viatura ativa cadastrada!\n");
 }
 
 void localizar_ocorrencias_status(no_ocorrencia_t *lista, int status) 
@@ -35,29 +35,27 @@ void localizar_ocorrencias_status(no_ocorrencia_t *lista, int status)
 } //OBS: na hora de passar os parâmetros ao chamar a função não utilizar a lista
 //Ja que o parâmetro é um nó
 
-void localizar_viaturas_modelo(controle_lista_viatura_t *lista, char *modelo)
+void localizar_viaturas_modelo(controle_lista_viatura_t *lista, char *modelo, FILE *saida)
 {
     no_viatura_t *aux = lista->primeiro;
-    int flag_achou = 0;
+   
+    if (saida != stdout) {
+        fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");
+    }
 
     for (aux; aux != NULL; aux = aux->prox) {
         if (!strcmp(aux->viatura.modelo, modelo)) {
-            flag_achou = 1;
-            mostrar_dados_viatura(aux->viatura, stdout);
+            mostrar_dados_viatura(aux->viatura, saida);
         }
     }
 
-    if (!flag_achou) printf("Nenhuma viatura do modelo '%s' encontrada!\n", modelo);
 }
 
-no_viatura_t *localizar_viaturas_id(controle_lista_viatura_t *lista, int id)
+no_viatura_t *localizar_viaturas_id_recursiva(no_viatura_t *lista, int id)
 {
-    no_viatura_t *aux = lista->primeiro;
+    if (!lista) return NULL;
 
-    for (aux; aux != NULL; aux = aux->prox) {
-        if (aux->viatura.id == id) return aux;
-    }
+    if (lista->viatura.id == id) return lista;
 
-    return NULL;
-
+    return localizar_viaturas_id_recursiva(lista->prox, id);
 }

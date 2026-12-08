@@ -1,6 +1,7 @@
 #include "../include/verificacoes.h"
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 int verificacao_id_repetido_viatura(controle_lista_viatura_t *lista, int id)
 {
@@ -69,6 +70,26 @@ int verificacao_ocorrencia_atrelada(controle_lista_ocorrencia_t *lista, int id_v
     for (aux = lista->primeiro; aux != NULL; aux = aux->prox) {
         if(aux->ocorrencia.status == 0 && 
            aux->ocorrencia.viatura_utilizada == id_viatura) return 1;
+    }
+
+    return 0;
+}
+
+int verificao_viatura_ativa(no_viatura_t *lista)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (lista->viatura.status == 1) return 1;
+    }
+
+    return 0;
+}
+
+int verificao_viatura_modelo(no_viatura_t *lista, char *modelo)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (!strcmp(lista->viatura.modelo, modelo)) {
+            return 1;
+        }
     }
 
     return 0;

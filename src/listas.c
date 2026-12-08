@@ -41,7 +41,7 @@ no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia)
     return novo_no;
 }
 
-viatura_t criar_nova_viatura(controle_lista_viatura_t *lista)
+viatura_t criar_nova_viatura(no_viatura_t *lista)
 {
     viatura_t viatura;
     no_viatura_t *id;
@@ -53,7 +53,7 @@ viatura_t criar_nova_viatura(controle_lista_viatura_t *lista)
         scanf("%i", &viatura.id);
         getchar();
 
-        id = localizar_viaturas_id(lista, viatura.id);
+        id = localizar_viaturas_id_recursiva(lista, viatura.id);
 
         if (id) printf("ID já cadastrado, digite outro.\n");
 

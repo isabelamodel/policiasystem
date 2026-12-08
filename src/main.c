@@ -22,7 +22,11 @@ int main()
 
     string modelo;
     int id;
+    FILE *saida;
     no_viatura_t *no;
+
+    ler_dados_viaturas(&lista_viaturas);
+    ler_dados_ocorrencias(&lista_ocorrencias);
 
     do {
 
@@ -42,19 +46,40 @@ int main()
 
                     case 1: //cadastrar viatura
                             limpar_tela();
-                            inserir_no_viatura_lista(&lista_viaturas, novo_no_viatura(criar_nova_viatura(&lista_viaturas)));
+                            inserir_no_viatura_lista(&lista_viaturas, novo_no_viatura(criar_nova_viatura(lista_viaturas.primeiro)));
                             mostrar_mensagem("Pressione ENTER para continuar");
                             break;
                     
                     case 2: //listar todas viaturas
-                            limpar_tela();    
-                            listar_viaturas(lista_viaturas.primeiro);
+                            limpar_tela();
+                            if (!lista_viaturas.primeiro) {
+                                printf("Nenhuma viatura cadastrada!\n");
+                            }
+                            else {
+                                saida = escolher_saida();
+                                if (saida) {
+                                        listar_viaturas(lista_viaturas.primeiro, saida);
+                                        fechar_arquivo(saida);
+                                        }
+                                }
+                            
                             mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
                     case 3: //listar viaturas ativas
-                            limpar_tela();    
-                            localizar_viaturas_ativas(lista_viaturas.primeiro);
+                            limpar_tela();
+                            if (!verificao_viatura_ativa(lista_viaturas.primeiro)) {
+                                printf("Não há viaturas ativas cadastradas!\n");
+                            }
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        localizar_viaturas_ativas(lista_viaturas.primeiro, saida);
+                                        fechar_arquivo(saida);
+                                }
+                            }
+                            
                             mostrar_mensagem("Pressione ENTER para continuar");    
                             break;
 
@@ -64,7 +89,17 @@ int main()
                             fgets(modelo, T_STR, stdin);
                             retirar_enter(modelo);
                             tornar_maiuscula(modelo);
-                            localizar_viaturas_modelo(&lista_viaturas, modelo);
+                            if (!verificao_viatura_modelo(lista_viaturas.primeiro, modelo)) {
+                                printf("Nenhuma viatura com modelo '%s' cadastrada!\n", modelo);
+                            }
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        localizar_viaturas_modelo(&lista_viaturas, modelo, saida);
+                                        fechar_arquivo(saida);
+                                }       
+                            }
                             mostrar_mensagem("Pressione ENTER para continuar");  
                             break;
 
@@ -73,7 +108,7 @@ int main()
                             printf("Digite o ID da viatura a ser baixada: ");
                             scanf("%i", &id);
                             getchar();
-                            no = localizar_viaturas_id(&lista_viaturas, id);
+                            no = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
                             if (!no) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
                             else if (no->viatura.status == 0) printf("Viatura '%i' já está baixada!\n", id);
                             else {
@@ -88,29 +123,42 @@ int main()
                             printf("Digite o ID a ser consultado: ");
                             scanf("%i", &id);
                             getchar();
-                            no = localizar_viaturas_id(&lista_viaturas, id);
+                            no = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
                             if (!no) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
                             else {
-                                mostrar_dados_viatura(no->viatura, stdout);
+                                saida = escolher_saida();
+                                
+                                if (saida) {
+                                        if (saida != stdout) {
+                                                fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");       
+                                        }
+
+                                        mostrar_dados_viatura(no->viatura, saida);
+                                        fechar_arquivo(saida);
+                                }
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");                           
                             break;
 
                     case 7: //exportar dados
                             do {
+                                limpar_tela();
                                 opc_menu_export = menu_exportacao_dados();
 
                                 switch (opc_menu_export) {
 
                                         case 1: //txt
+                                                limpar_tela();
                                                 exportar_dados_viaturas_txt(lista_viaturas.primeiro);
                                                 break;
 
                                         case 2: //csv
+                                                limpar_tela();
                                                 exportar_dados_viaturas_csv(lista_viaturas.primeiro);
                                                 break;
 
                                         case 3: //html
+                                                limpar_tela();
                                                 exportar_dados_viaturas_html(lista_viaturas.primeiro);
                                                 break;
                                 }
@@ -124,7 +172,7 @@ int main()
                             printf("Digite o ID da viatura a ser excluída: ");
                             scanf("%i", &id);
                             getchar();
-                            no = localizar_viaturas_id(&lista_viaturas, id);
+                            no = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
                             if (!no) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
                             else if (verificacao_ocorrencia_atrelada(&lista_ocorrencias, id)){
                                 printf("Não é possivel excluir a viatura.\n");
@@ -174,19 +222,23 @@ int main()
 
                     case 7: //exportar dados
                             do {
+                                limpar_tela();
                                 opc_menu_export = menu_exportacao_dados();
 
                                 switch (opc_menu_export) {
 
                                         case 1: //txt
+                                                limpar_tela();
                                                 exportar_dados_ocorrencias_txt(lista_ocorrencias.primeiro);
                                                 break;
 
                                         case 2: //csv
+                                                limpar_tela();
                                                 exportar_dados_ocorrencias_csv(lista_ocorrencias.primeiro);
                                                 break;
 
                                         case 3: //html
+                                                limpar_tela();
                                                 exportar_dados_ocorrencias_html(lista_ocorrencias.primeiro);
                                                 break;
 
@@ -233,6 +285,9 @@ int main()
         }
 
     } while (opc_menu_princ != 0);
+
+    escrever_dados_viaturas(lista_viaturas.primeiro);
+    escrever_dados_ocorrencias(lista_ocorrencias.primeiro);
 
 
     return 0;

@@ -91,7 +91,7 @@ int menu_exportacao_dados()
     int opcao;
 
     printf("-----------------------------------\n");
-    printf(">>> MENU DE EXPORTACAO DE DADOS <<<\n");
+    printf(">>> MENU DE EXPORTAÇÃO DE DADOS <<<\n");
     printf("-----------------------------------\n");
     printf("1.Exportar dados para .txt\n");
     printf("2.Exportar dados para .csv\n");
@@ -102,4 +102,21 @@ int menu_exportacao_dados()
     getchar();
 
     return opcao;
+}
+
+int menu_saida_dados()
+{
+    int opcao;
+
+    printf("--------------\n");
+    printf("SAÍDA DE DADOS\n");
+    printf("--------------\n");
+    printf("1.Tela\n");
+    printf("2.Gerar Arquivo CSV\n");
+    printf("::: ");
+    scanf("%i", &opcao);
+    getchar();
+
+    return opcao;
+
 }

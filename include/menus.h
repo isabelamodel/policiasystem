@@ -6,5 +6,6 @@ int menu_viaturas();
 int menu_ocorrencias();
 int menu_atendimento();
 int menu_exportacao_dados();
+int menu_saida_dados();
 
 #endif
