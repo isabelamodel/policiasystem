@@ -26,3 +26,29 @@ void excluir_no_viatura(controle_lista_viatura_t *controle, no_viatura_t *no)
 
     free(no);
 }
+
+void excluir_no_ocorrencia(controle_lista_ocorrencia_t *controle, no_ocorrencia_t *no)
+{
+    no_ocorrencia_t *anterior = NULL;
+
+    if (!no) return;
+
+    if (controle->primeiro == no) {
+        controle->primeiro = no->prox;
+        if (controle->ultimo == no) {
+            controle->ultimo = NULL;
+        }
+    }
+
+    else {
+        for (anterior = controle->primeiro; anterior->prox != no; anterior = anterior->prox);
+        
+        anterior->prox = no->prox;
+
+        if (controle->ultimo == no) {
+            controle->ultimo = anterior;
+        }
+    }
+
+    free(no);
+}

@@ -89,17 +89,18 @@ viatura_t criar_nova_viatura(no_viatura_t *lista)
     return viatura;
 }
 
-ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencia_t *lista)
+ocorrencia_t criar_nova_ocorrencia(no_ocorrencia_t *lista)
 {
+    no_ocorrencia_t *id;
     ocorrencia_t ocorrencia;
-    int id, data;
+    int data;
 
     printf("--> INCLUSÃO DE OCORRÊNCIA <--\n");
     do {
         printf("ID da ocorrência..........: ");
         scanf("%i", &ocorrencia.id);
         getchar();
-        id = verificacao_id_repetido_ocorrencia(lista, ocorrencia.id);
+        id = localizar_ocorrencias_id_recursiva(lista, ocorrencia.id);
 
         if (id) printf("ID já cadastrado, digite outro.\n");
             
@@ -115,6 +116,7 @@ ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencia_t *lista)
     do {
         printf("Digite a data (DD/MM/AAAA)..: ");
         scanf("%d/%d/%d", &ocorrencia.data.dia, &ocorrencia.data.mes, &ocorrencia.data.ano);
+        getchar();
         data = verificao_data(ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
         if (!data) printf("Data inválida! Digite novamente.\n");
 

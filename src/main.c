@@ -20,10 +20,11 @@ int main()
     //Variáveis das opções dos menus
     int opc_menu_princ, opc_menu_viat, opc_menu_atend, opc_menu_oc, opc_menu_export;
 
-    string modelo;
+    string modelo, tipo;
     int id;
     FILE *saida;
-    no_viatura_t *no;
+    no_viatura_t *no_viatura;
+    no_ocorrencia_t *no_ocorrencia;
 
     ler_dados_viaturas(&lista_viaturas);
     ler_dados_ocorrencias(&lista_ocorrencias);
@@ -60,15 +61,16 @@ int main()
                                 if (saida) {
                                         listar_viaturas(lista_viaturas.primeiro, saida);
                                         fechar_arquivo(saida);
-                                        }
+                                        printf("Arquivo gerado com sucesso!\n");
                                 }
+                            }
                             
                             mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
                     case 3: //listar viaturas ativas
                             limpar_tela();
-                            if (!verificao_viatura_ativa(lista_viaturas.primeiro)) {
+                            if (!verificacao_viatura_ativa(lista_viaturas.primeiro)) {
                                 printf("Não há viaturas ativas cadastradas!\n");
                             }
                             else {
@@ -77,6 +79,7 @@ int main()
                                 if (saida) {
                                         localizar_viaturas_ativas(lista_viaturas.primeiro, saida);
                                         fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             
@@ -89,7 +92,7 @@ int main()
                             fgets(modelo, T_STR, stdin);
                             retirar_enter(modelo);
                             tornar_maiuscula(modelo);
-                            if (!verificao_viatura_modelo(lista_viaturas.primeiro, modelo)) {
+                            if (!verificacao_viatura_modelo(lista_viaturas.primeiro, modelo)) {
                                 printf("Nenhuma viatura com modelo '%s' cadastrada!\n", modelo);
                             }
                             else {
@@ -98,6 +101,7 @@ int main()
                                 if (saida) {
                                         localizar_viaturas_modelo(&lista_viaturas, modelo, saida);
                                         fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
                                 }       
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");  
@@ -108,11 +112,11 @@ int main()
                             printf("Digite o ID da viatura a ser baixada: ");
                             scanf("%i", &id);
                             getchar();
-                            no = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
-                            if (!no) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
-                            else if (no->viatura.status == 0) printf("Viatura '%i' já está baixada!\n", id);
+                            no_viatura = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
+                            if (!no_viatura) printf("Nenhuma viatura com o ID '%i' cadastrada!\n", id);
+                            else if (no_viatura->viatura.status == 0) printf("Viatura '%i' já está baixada!\n", id);
                             else {
-                                no->viatura.status = 0;
+                                no_viatura->viatura.status = 0;
                                 printf("Viatura '%i' baixada com sucesso!", id);
                             }   
                             mostrar_mensagem("Pressione ENTER para continuar");
@@ -123,18 +127,19 @@ int main()
                             printf("Digite o ID a ser consultado: ");
                             scanf("%i", &id);
                             getchar();
-                            no = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
-                            if (!no) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
+                            no_viatura = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
+                            if (!no_viatura) printf("Nenhuma viatura com o ID '%i' cadastrada!\n", id);
                             else {
                                 saida = escolher_saida();
                                 
                                 if (saida) {
                                         if (saida != stdout) {
-                                                fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");       
+                                                fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");    
                                         }
 
-                                        mostrar_dados_viatura(no->viatura, saida);
+                                        mostrar_dados_viatura(no_viatura->viatura, saida);
                                         fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");                           
@@ -147,19 +152,28 @@ int main()
 
                                 switch (opc_menu_export) {
 
-                                        case 1: //txt
+                                        case 1: //csv
                                                 limpar_tela();
-                                                exportar_dados_viaturas_txt(lista_viaturas.primeiro);
+                                                if (!lista_viaturas.primeiro) printf("Nenhuma viatura cadastrada!\n");
+
+                                                else {
+                                                        exportar_dados_viaturas_csv(lista_viaturas.primeiro);
+                                                        printf("Dados exportados com sucesso!\n");
+                                                }
+                                                
+                                                mostrar_mensagem("Pressione ENTER para continuar");
                                                 break;
 
-                                        case 2: //csv
+                                        case 2: //html
                                                 limpar_tela();
-                                                exportar_dados_viaturas_csv(lista_viaturas.primeiro);
-                                                break;
+                                                if (!lista_viaturas.primeiro) printf("Nenhuma viatura cadastrada!\n");
 
-                                        case 3: //html
-                                                limpar_tela();
-                                                exportar_dados_viaturas_html(lista_viaturas.primeiro);
+                                                else {
+                                                        exportar_dados_viaturas_html(lista_viaturas.primeiro);
+                                                        printf("Dados exportados com sucesso!\n");
+                                                }
+                                                
+                                                mostrar_mensagem("Pressione ENTER para continuar");
                                                 break;
                                 }
 
@@ -172,23 +186,19 @@ int main()
                             printf("Digite o ID da viatura a ser excluída: ");
                             scanf("%i", &id);
                             getchar();
-                            no = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
-                            if (!no) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
+                            no_viatura = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
+                            if (!no_viatura) printf("Nenhuma viatura com o ID '%i' encontrada!\n", id);
                             else if (verificacao_ocorrencia_atrelada(&lista_ocorrencias, id)){
                                 printf("Não é possivel excluir a viatura.\n");
                                 printf("Há ocorrência(s) atrelada(s) à viatura.\n");
                             }
                             else {
-                                excluir_no_viatura(&lista_viaturas, no);
+                                excluir_no_viatura(&lista_viaturas, no_viatura);
                                 printf("Viatura '%i' excluída com sucesso!\n", id);
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");                           
                             break;        
                 }
-
-                               
-                        
-                           
 
             } while (opc_menu_viat != 0);
 
@@ -203,21 +213,106 @@ int main()
                 switch(opc_menu_oc) {
 
                     case 1: //cadastrar ocorrencia
+                            limpar_tela();
+                            inserir_no_ocorrencia_lista(&lista_ocorrencias, novo_no_ocorrencia(criar_nova_ocorrencia(lista_ocorrencias.primeiro)));    
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
                     case 2: // listar todas ocorrencias
+                            limpar_tela();
+                            if (!lista_ocorrencias.primeiro) {
+                                printf("Nenhuma ocorrência cadastrada!\n");
+                            }
+
+                            else {
+                                saida = escolher_saida();
+                                if (saida) {
+                                        listar_ocorrencias(lista_ocorrencias.primeiro, saida);
+                                        fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
+                                }
+                            }
+
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
                     case 3: // listar ocorrencias atendidas
+                            limpar_tela();
+                            if (!verificacao_status_ocorrencia(lista_ocorrencias.primeiro, 0)) {
+                                printf("Não há ocorrências atendidas!\n");
+                            }
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        localizar_ocorrencias_status(lista_ocorrencias.primeiro, 0, saida);
+                                        fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
+                                }
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
                     
                     case 4: //listar ocorrencias pendentes
+                            limpar_tela();
+                            if (!verificacao_status_ocorrencia(lista_ocorrencias.primeiro, 1)) {
+                                printf("Não há ocorrências pendentes!\n");
+                            }
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        localizar_ocorrencias_status(lista_ocorrencias.primeiro, 1, saida);
+                                        fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
+                                }
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
-                    case 5: //consutar ocorrencia por id
+                    case 5: //consultar ocorrencia por id
+                            limpar_tela();
+                            printf("Digite o ID a ser consultado: ");
+                            scanf("%i", &id);
+                            getchar();
+                            no_ocorrencia = localizar_ocorrencias_id_recursiva(lista_ocorrencias.primeiro, id);
+                            if (!no_ocorrencia) printf("Nenhuma ocorrência com o ID '%i' cadastrada!\n", id);
+                            else {
+                                saida = escolher_saida();
+                                if (saida) {
+                                        if (saida != stdout) {
+                                                fprintf(saida, "ID;Tipo;Data;Autor;Status;Viatura utilizada\n");    
+                                        }
+
+                                        mostrar_dados_ocorrencia(no_ocorrencia->ocorrencia, saida);
+                                        fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
+                                }
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
                     case 6: //consultar ocorrencia por tipo
+                            limpar_tela();
+                            printf("Digite o tipo de ocorrencia a ser consultado\n");
+                            printf("(Assalto, Latrocínio, Roubo, Furto, Acidente de trânsito, Outro): ");
+                            fgets(tipo, T_STR, stdin);
+                            retirar_enter(tipo);
+                            tornar_maiuscula(tipo);
+                            if (!verificacao_tipo_ocorrencia(lista_ocorrencias.primeiro, tipo)) {
+                                printf("Nenhuma ocorrência do tipo '%s' cadastrada!\n", tipo);
+                            }
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        localizar_ocorrencias_tipo(lista_ocorrencias.primeiro, tipo, saida);
+                                        fechar_arquivo(saida);
+                                        printf("Arquivo gerado com sucesso!\n");
+                                }
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
+
                             break;
 
                     case 7: //exportar dados
@@ -227,21 +322,29 @@ int main()
 
                                 switch (opc_menu_export) {
 
-                                        case 1: //txt
+                                        case 1: //csv
                                                 limpar_tela();
-                                                exportar_dados_ocorrencias_txt(lista_ocorrencias.primeiro);
+                                                if (!lista_ocorrencias.primeiro) printf("Nenhuma ocorrência cadastrada!\n");
+
+                                                else {
+                                                        exportar_dados_ocorrencias_csv(lista_ocorrencias.primeiro);
+                                                        printf("Dados exportados com sucesso!\n");
+                                                }
+                                                
+                                                mostrar_mensagem("Pressione ENTER para continuar");
                                                 break;
 
-                                        case 2: //csv
+                                        case 2: //html
                                                 limpar_tela();
-                                                exportar_dados_ocorrencias_csv(lista_ocorrencias.primeiro);
-                                                break;
+                                                if (!lista_ocorrencias.primeiro) printf("Nenhuma ocorrência cadastrada!\n");
 
-                                        case 3: //html
-                                                limpar_tela();
-                                                exportar_dados_ocorrencias_html(lista_ocorrencias.primeiro);
-                                                break;
+                                                else {
+                                                        exportar_dados_ocorrencias_html(lista_ocorrencias.primeiro);
+                                                        printf("Dados exportados com sucesso!\n");
+                                                }
 
+                                                mostrar_mensagem("Pressione ENTER para continuar");
+                                                break;
 
                                 }
 
@@ -250,6 +353,19 @@ int main()
                             break;    
 
                     case 8: //excluir ocorrencia
+                            limpar_tela();
+                            printf("Digite o ID da ocorrência que gostaria de excluir: ");
+                            scanf("%i", &id);
+                            getchar();
+                            no_ocorrencia = localizar_ocorrencias_id_recursiva(lista_ocorrencias.primeiro, id);
+                            if (!no_ocorrencia) {
+                                printf("Nenhuma ocorrência com o ID '%i' cadastrada!\n", id);
+                            }
+                            else {
+                                excluir_no_ocorrencia(&lista_ocorrencias, no_ocorrencia);
+                                printf("Ocorrencia '%i' excluida com sucesso!\n", id);
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;        
                 }
 

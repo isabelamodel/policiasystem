@@ -97,7 +97,7 @@ void exportar_dados_viaturas_csv(no_viatura_t *no_viatura)
         fprintf(fp, "%s;", no_viatura->viatura.modelo);
         fprintf(fp, "%i;", no_viatura->viatura.ano_fabricacao);
         fprintf(fp, "%.2f;", no_viatura->viatura.valor_aquisicao);
-        fprintf(fp, "%s;", no_viatura->viatura.status == 1 ? "ATIVA" : "BAIXADA");
+        fprintf(fp, "%s\n", no_viatura->viatura.status == 1 ? "ATIVA" : "BAIXADA");
 
         no_viatura = no_viatura->prox;
     }
@@ -122,46 +122,14 @@ void exportar_dados_ocorrencias_csv(no_ocorrencia_t *no_ocorrencia)
         fprintf(fp, "%s;", no_ocorrencia->ocorrencia.autor);
         fprintf(fp, "%s;", no_ocorrencia->ocorrencia.status == 1 ? "PENDENTE" : "ATENDIDA");
         if (no_ocorrencia->ocorrencia.status == 0) {
-            fprintf(fp, "%i;", no_ocorrencia->ocorrencia.viatura_utilizada);
+            fprintf(fp, "%i\n", no_ocorrencia->ocorrencia.viatura_utilizada);
         }
         else {
-            fprintf(fp, "-");
+            fprintf(fp, "-\n");
         }
             
 
         no_ocorrencia = no_ocorrencia->prox;
-    }
-
-    fclose(fp);
-}
-
-void exportar_dados_viaturas_txt(no_viatura_t *no_viatura)
-{
-    FILE *fp = NULL;
-
-    fp = fopen(VIATURAS_TXT, "w");
-
-    if (!fp) return;
-
-    while (no_viatura) {
-        mostrar_dados_viatura(no_viatura->viatura, fp);
-        no_viatura = no_viatura->prox;   //no_viatura percorre os nós
-    }
-
-    fclose(fp);
-}
-
-void exportar_dados_ocorrencias_txt(no_ocorrencia_t *no_ocorrencia)
-{
-    FILE *fp = NULL;
-
-    fp = fopen(OCORRENCIAS_TXT, "w");
-
-    if (!fp) return;
-
-    while (no_ocorrencia) {
-        mostrar_dados_ocorrencia(no_ocorrencia->ocorrencia, fp);
-        no_ocorrencia = no_ocorrencia->prox; //passa para o proximo nó
     }
 
     fclose(fp);
@@ -240,10 +208,7 @@ void exportar_dados_ocorrencias_html(no_ocorrencia_t *no_ocorrencia)
     fprintf(fp, "<th>Data</th>");
     fprintf(fp, "<th>Autor</th>");
     fprintf(fp, "<th>Status</th>");
-    if (no_ocorrencia->ocorrencia.status == 0) {
-        fprintf(fp, "<th>Viatura utilizada</th>");
-    }
-    
+    fprintf(fp, "<th>Viatura utilizada</th>");
     
     fprintf(fp, "</tr>\n");
     fprintf(fp, "</thead>\n");
@@ -261,6 +226,9 @@ void exportar_dados_ocorrencias_html(no_ocorrencia_t *no_ocorrencia)
         fprintf(fp, "<td>%s</td>", no_ocorrencia->ocorrencia.status == 1 ? "PENDENTE" : "ATENDIDA");
         if (no_ocorrencia->ocorrencia.status == 0) {
             fprintf(fp, "<td>%i</td>", no_ocorrencia->ocorrencia.viatura_utilizada);
+        }
+        else {
+            fprintf(fp, "<td>-</td>");
         }
         
         fprintf(fp, "</tr>\n");

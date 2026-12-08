@@ -17,23 +17,19 @@ void localizar_viaturas_ativas(no_viatura_t *lista, FILE *saida)
     }
 }
 
-void localizar_ocorrencias_status(no_ocorrencia_t *lista, int status) 
+void localizar_ocorrencias_status(no_ocorrencia_t *lista, int status, FILE *saida) 
 {
-    int flag_achou = 0;
+    if (saida != stdout) {
+        fprintf(saida, "ID;Tipo;Data;Autor;Status;Viatura utilizada\n");
+    }
 
     for (lista; lista != NULL; lista = lista->prox) {
         if (lista->ocorrencia.status == status) {
-            flag_achou = 1;
-            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+            mostrar_dados_ocorrencia(lista->ocorrencia, saida);
         }
     }
-
-    if (!flag_achou) {
-        if (status == 0) printf("Nenhuma ocorrência atendida cadastrada!\n");
-        else printf("Nenhuma ocorrência pendente cadastrada!\n");
-    }
-} //OBS: na hora de passar os parâmetros ao chamar a função não utilizar a lista
-//Ja que o parâmetro é um nó
+    
+} 
 
 void localizar_viaturas_modelo(controle_lista_viatura_t *lista, char *modelo, FILE *saida)
 {
@@ -51,6 +47,19 @@ void localizar_viaturas_modelo(controle_lista_viatura_t *lista, char *modelo, FI
 
 }
 
+void localizar_ocorrencias_tipo(no_ocorrencia_t *lista, char *tipo, FILE *saida)
+{
+    if (saida != stdout) {
+        fprintf(saida, "ID;Tipo;Data;Autor;Status;Viatura utilizada\n");
+    }
+
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (!strcmp(lista->ocorrencia.tipo, tipo)) {
+            mostrar_dados_ocorrencia(lista->ocorrencia, saida);
+        }
+    }
+}
+
 no_viatura_t *localizar_viaturas_id_recursiva(no_viatura_t *lista, int id)
 {
     if (!lista) return NULL;
@@ -58,4 +67,13 @@ no_viatura_t *localizar_viaturas_id_recursiva(no_viatura_t *lista, int id)
     if (lista->viatura.id == id) return lista;
 
     return localizar_viaturas_id_recursiva(lista->prox, id);
+}
+
+no_ocorrencia_t *localizar_ocorrencias_id_recursiva(no_ocorrencia_t *lista, int id)
+{
+    if (!lista) return NULL;
+
+    if (lista->ocorrencia.id == id) return lista;
+
+    return localizar_ocorrencias_id_recursiva(lista->prox, id);
 }

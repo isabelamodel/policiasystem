@@ -29,21 +29,37 @@ void mostrar_dados_viatura(viatura_t viatura, FILE *fp)
 
 void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp)
 {
-    fprintf(fp, "ID.................: %i\n", ocorrencia.id);
-    fprintf(fp, "Tipo...............: %s\n", ocorrencia.tipo);
-    fprintf(fp, "Data...............: %02d/%02d/%04d\n", ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
-    fprintf(fp, "Autor..............: %s\n", ocorrencia.autor);
-    fprintf(fp, "Status.............: %s\n", ocorrencia.status == 1 ? "PENDENTE" : "ATENDIDA");
-    if (ocorrencia.status == 0) {
-        fprintf(fp, "Viatura utilizada....: %i\n", ocorrencia.viatura_utilizada);
+    if (fp == stdout) {
+        fprintf(fp, "ID.................: %i\n", ocorrencia.id);
+        fprintf(fp, "Tipo...............: %s\n", ocorrencia.tipo);
+        fprintf(fp, "Data...............: %02d/%02d/%04d\n", ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
+        fprintf(fp, "Autor..............: %s\n", ocorrencia.autor);
+        fprintf(fp, "Status.............: %s\n", ocorrencia.status == 1 ? "PENDENTE" : "ATENDIDA");
+        if (ocorrencia.status == 0) {
+            fprintf(fp, "Viatura utilizada....: %i\n", ocorrencia.viatura_utilizada);
+        }
+        fprintf(fp, "\n");
     }
-    fprintf(fp, "\n");
+   
+    else {
+        fprintf(fp, "%i;%s;%02d/%02d/%04d;%s;%s;",
+                ocorrencia.id, ocorrencia.tipo, ocorrencia.data.dia, ocorrencia.data.mes, 
+                ocorrencia.data.ano, ocorrencia.autor,
+                ocorrencia.status == 1 ? "PENDENTE" : "ATENDIDA");
+
+        if (ocorrencia.status == 0) fprintf(fp, "%i", ocorrencia.viatura_utilizada);
+
+        else {
+            fprintf(fp, "-");
+        }
+        fprintf(fp, "\n");
+    }
     
 }
 
 void listar_viaturas(no_viatura_t *lista, FILE *saida)
 {
-    if (saida != stdout) {      //tela
+    if (saida != stdout) {
         fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");
     }
  
@@ -56,14 +72,17 @@ void listar_viaturas(no_viatura_t *lista, FILE *saida)
 
 void listar_ocorrencias(no_ocorrencia_t *lista, FILE *saida)
 {
-    if (!lista) printf("Nenhuma ocorrência cadastrada!\n");
+   
+    if (saida != stdout) {
+        fprintf(saida, "ID;Tipo;Data;Autor;Status;Viatura utilizada\n");
+    }
 
-    else {
-        while (lista) { //enquanto lista aponta para um endereço válido, ou seja, diferente de null
-            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
-            lista = lista->prox;
-        }
-    } 
+
+    while (lista) { //enquanto lista aponta para um endereço válido, ou seja, diferente de null
+        mostrar_dados_ocorrencia(lista->ocorrencia, saida);
+        lista = lista->prox;
+    }
+    
 }
 
 FILE *escolher_saida() 

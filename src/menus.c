@@ -93,9 +93,8 @@ int menu_exportacao_dados()
     printf("-----------------------------------\n");
     printf(">>> MENU DE EXPORTAÇÃO DE DADOS <<<\n");
     printf("-----------------------------------\n");
-    printf("1.Exportar dados para .txt\n");
-    printf("2.Exportar dados para .csv\n");
-    printf("3.Exportar dados para .html\n");
+    printf("1.Exportar dados para .csv\n");
+    printf("2.Exportar dados para .html\n");
     printf("0.Voltar ao menu anterior\n");
     printf("::: ");
     scanf("%i", &opcao);

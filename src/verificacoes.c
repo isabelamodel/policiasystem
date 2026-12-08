@@ -3,32 +3,6 @@
 #include <stdio.h>
 #include <string.h>
 
-int verificacao_id_repetido_viatura(controle_lista_viatura_t *lista, int id)
-{
-    no_viatura_t *atual = lista->primeiro;
-
-    while (atual != NULL) {
-        if (atual->viatura.id == id) return 1;
-
-        atual = atual->prox;
-    }
-
-    return 0;
-}
-
-int verificacao_id_repetido_ocorrencia(controle_lista_ocorrencia_t *lista, int id)
-{
-    no_ocorrencia_t *atual = lista->primeiro;
-
-    while (atual != NULL) {
-        if (atual->ocorrencia.id == id) return 1;
-
-        atual = atual->prox;
-    }
-
-    return 0;
-}
-
 int verificao_data(int dia, int mes, int ano)
 {
     int max_dias;
@@ -75,7 +49,7 @@ int verificacao_ocorrencia_atrelada(controle_lista_ocorrencia_t *lista, int id_v
     return 0;
 }
 
-int verificao_viatura_ativa(no_viatura_t *lista)
+int verificacao_viatura_ativa(no_viatura_t *lista)
 {
     for (lista; lista != NULL; lista = lista->prox) {
         if (lista->viatura.status == 1) return 1;
@@ -84,12 +58,30 @@ int verificao_viatura_ativa(no_viatura_t *lista)
     return 0;
 }
 
-int verificao_viatura_modelo(no_viatura_t *lista, char *modelo)
+int verificacao_viatura_modelo(no_viatura_t *lista, char *modelo)
 {
     for (lista; lista != NULL; lista = lista->prox) {
         if (!strcmp(lista->viatura.modelo, modelo)) {
             return 1;
         }
+    }
+
+    return 0;
+}
+
+int verificacao_status_ocorrencia(no_ocorrencia_t *lista, int status)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (lista->ocorrencia.status == status) return 1;
+    }
+
+    return 0;
+}
+
+int verificacao_tipo_ocorrencia(no_ocorrencia_t *lista, char *tipo)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (!strcmp(lista->ocorrencia.tipo, tipo)) return 1;
     }
 
     return 0;
