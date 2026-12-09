@@ -36,7 +36,7 @@ void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp)
         fprintf(fp, "Autor..............: %s\n", ocorrencia.autor);
         fprintf(fp, "Status.............: %s\n", ocorrencia.status == 1 ? "PENDENTE" : "ATENDIDA");
         if (ocorrencia.status == 0) {
-            fprintf(fp, "Viatura utilizada....: %i\n", ocorrencia.viatura_utilizada);
+            fprintf(fp, "Viatura utilizada..: %i\n", ocorrencia.viatura_utilizada);
         }
         fprintf(fp, "\n");
     }

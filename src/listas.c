@@ -117,7 +117,7 @@ ocorrencia_t criar_nova_ocorrencia(no_ocorrencia_t *lista)
         printf("Digite a data (DD/MM/AAAA)..: ");
         scanf("%d/%d/%d", &ocorrencia.data.dia, &ocorrencia.data.mes, &ocorrencia.data.ano);
         getchar();
-        data = verificao_data(ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
+        data = verificacao_data(ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
         if (!data) printf("Data inválida! Digite novamente.\n");
 
     } while (!data);

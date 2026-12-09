@@ -7,7 +7,6 @@
 #include "../include/consultas.h"
 #include "../include/arquivos.h"
 #include "../include/operacoes.h"
-#include <stdio.h>
 
 int main()
 {
@@ -25,6 +24,7 @@ int main()
     FILE *saida;
     no_viatura_t *no_viatura;
     no_ocorrencia_t *no_ocorrencia;
+    data_t data_inicial, data_final;
 
     ler_dados_viaturas(&lista_viaturas);
     ler_dados_ocorrencias(&lista_ocorrencias);
@@ -59,9 +59,11 @@ int main()
                             else {
                                 saida = escolher_saida();
                                 if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
                                         listar_viaturas(lista_viaturas.primeiro, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             
@@ -77,9 +79,12 @@ int main()
                                 saida = escolher_saida();
 
                                 if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
                                         localizar_viaturas_ativas(lista_viaturas.primeiro, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             
@@ -99,9 +104,12 @@ int main()
                                 saida = escolher_saida();
 
                                 if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+                                        
                                         localizar_viaturas_modelo(&lista_viaturas, modelo, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }       
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");  
@@ -134,12 +142,12 @@ int main()
                                 
                                 if (saida) {
                                         if (saida != stdout) {
-                                                fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");    
+                                                fprintf(saida, "ID;Tipo;Fabricante;Modelo;Ano de fabricação;Valor aquisição;Status\n");   
+                                                printf("Arquivo gerado com sucesso!\n"); 
                                         }
 
                                         mostrar_dados_viatura(no_viatura->viatura, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");                           
@@ -227,9 +235,12 @@ int main()
                             else {
                                 saida = escolher_saida();
                                 if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
                                         listar_ocorrencias(lista_ocorrencias.primeiro, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
 
@@ -245,9 +256,12 @@ int main()
                                 saida = escolher_saida();
 
                                 if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
                                         localizar_ocorrencias_status(lista_ocorrencias.primeiro, 0, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");
@@ -262,9 +276,12 @@ int main()
                                 saida = escolher_saida();
 
                                 if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
                                         localizar_ocorrencias_status(lista_ocorrencias.primeiro, 1, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");
@@ -281,12 +298,12 @@ int main()
                                 saida = escolher_saida();
                                 if (saida) {
                                         if (saida != stdout) {
-                                                fprintf(saida, "ID;Tipo;Data;Autor;Status;Viatura utilizada\n");    
+                                                fprintf(saida, "ID;Tipo;Data;Autor;Status;Viatura utilizada\n");
+                                                printf("Arquivo gerado com sucesso!\n");
                                         }
 
                                         mostrar_dados_ocorrencia(no_ocorrencia->ocorrencia, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
                                 }
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");
@@ -306,10 +323,13 @@ int main()
                                 saida = escolher_saida();
 
                                 if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
                                         localizar_ocorrencias_tipo(lista_ocorrencias.primeiro, tipo, saida);
                                         fechar_arquivo(saida);
-                                        printf("Arquivo gerado com sucesso!\n");
-                                }
+                                }        
                             }
                             mostrar_mensagem("Pressione ENTER para continuar");
 
@@ -348,7 +368,7 @@ int main()
 
                                 }
 
-                            } while (opc_menu_atend != 0);
+                            } while (opc_menu_export != 0);
 
                             break;    
 
@@ -382,15 +402,109 @@ int main()
                 switch(opc_menu_atend) {
 
                     case 1: //atender uma ocorrencia pendente
+                            limpar_tela();    
+                            printf("Digite o ID da ocorrência a ser atendida: ");
+                            scanf("%i", &id);
+                            getchar();
+                            no_ocorrencia = localizar_ocorrencias_id_recursiva(lista_ocorrencias.primeiro, id);
+                            if (!no_ocorrencia) printf("Nenhuma ocorrência com o ID '%i' cadastrada!\n", id);
+                            else if (no_ocorrencia->ocorrencia.status == 0) printf("Essa ocorrência já foi atendida!\n");
+                            else {
+                                printf("Digite o ID da viatura que atendeu essa ocorrência: ");
+                                scanf("%i", &id);
+                                getchar();
+                                no_viatura = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
+                                if (!no_viatura) printf("Nenhuma viatura com o ID '%i' cadastrada!\n", id);
+                                else if (no_viatura->viatura.status == 0) printf("Não é possivel atender ocorrências com uma viatura baixada!\n");
+                                else {
+                                        no_ocorrencia->ocorrencia.viatura_utilizada = id;
+                                        no_ocorrencia->ocorrencia.status = 0;
+                                        printf("Ocorrência atendida com sucesso!\n");
+                                }
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
 
                     case 2: // listar ocorrencias atendidas por uma determinada viatura
+                            limpar_tela();
+                            printf("Digite o ID da viatura: ");
+                            scanf("%i", &id);
+                            getchar();
+                            no_viatura = localizar_viaturas_id_recursiva(lista_viaturas.primeiro, id);
+                            if (!no_viatura) printf("Nenhuma viatura com o ID '%i' cadastrada!\n", id);
+                            else if (!verificacao_ocorrencia_atrelada(&lista_ocorrencias, id)) {
+                                printf("Nenhuma ocorrência atendida pela viatura de ID '%i'!\n", id);
+                             }
+
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
+                                        localizar_ocorrencias_por_viatura(lista_ocorrencias.primeiro, id, saida);
+                                        fechar_arquivo(saida);
+                                }        
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
+
                             break;
 
                     case 3: //listar ocorrencias atendidas por tipo
+                            limpar_tela();
+                            printf("Digite o tipo de ocorrencia a ser consultado\n");
+                            printf("(Assalto, Latrocínio, Roubo, Furto, Acidente de trânsito, Outro): ");
+                            fgets(tipo, T_STR, stdin);
+                            retirar_enter(tipo);
+                            tornar_maiuscula(tipo);
+                            if (!verificacao_tipo_ocorrencia(lista_ocorrencias.primeiro, tipo)) {
+                                printf("Nenhuma ocorrência do tipo '%s' cadastrada!\n", tipo);
+                            }
+                            else if(!verificacao_tipo_ocorrencia_atendida(lista_ocorrencias.primeiro, tipo)) {
+                                printf("Nenhuma ocorrência do tipo '%s' atendida!\n", tipo);
+                            }
+
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
+                                        localizar_ocorrencias_tipo_atendidas(lista_ocorrencias.primeiro, tipo, saida);
+                                        fechar_arquivo(saida);
+                                }        
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
+
                             break;
 
                     case 4: //listar ocorrencias atendidas por intervalo de data
+                            limpar_tela();
+                            if (!verificacao_leitura_datas(&data_inicial, &data_final)) {
+                                printf("Data inválida, a data inicial dever ser menor que a data final.\n");
+                            }
+
+                            else if (!verificacao_ocorrencia_atendida_intervalo(lista_ocorrencias.primeiro, data_inicial, data_final)) {
+                                printf("Nenhuma ocorrência atendida nesse intervalo de data!\n");
+                            }
+
+                            else {
+                                saida = escolher_saida();
+
+                                if (saida) {
+                                        if (saida != stdout) {
+                                                printf("Arquivo gerado com sucesso!\n");
+                                        }
+
+                                        localizar_ocorrencias_data(lista_ocorrencias.primeiro, data_inicial, data_final, saida);
+                                        fechar_arquivo(saida);
+                                }
+                            }
+                            mostrar_mensagem("Pressione ENTER para continuar");
                             break;
                 }
 
@@ -404,7 +518,6 @@ int main()
 
     escrever_dados_viaturas(lista_viaturas.primeiro);
     escrever_dados_ocorrencias(lista_ocorrencias.primeiro);
-
 
     return 0;
 }
