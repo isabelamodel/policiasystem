@@ -1,5 +1,4 @@
 #include "../include/verificacoes.h"
-#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -37,7 +36,7 @@ int verificacao_data(int dia, int mes, int ano)
 
 }
 
-int verificacao_leitura_datas(data_t *inicial, data_t* final)
+int verificacao_leitura_datas(data_t *inicial, data_t *final)
 {
     do {
         printf("Digite a data inicial (DD/MM/AAAA): ");

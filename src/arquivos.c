@@ -13,7 +13,7 @@ void escrever_dados_viaturas(no_viatura_t *viatura)
 
     if (!fp) return;
 
-    while (viatura) {  //fwrite(endereço_de_origem, tamanho_de_cada_item, quantidade_de_itens, arquivo);
+    while (viatura) { 
         fwrite(&viatura->viatura, sizeof(viatura_t), 1, fp);
         viatura = viatura->prox;
     }
@@ -27,11 +27,11 @@ void escrever_dados_ocorrencias(no_ocorrencia_t *ocorrencia)
 
     fp = fopen(ARQ_OCORRENCIAS, "wb");
 
-    if (!fp) return; //se fp for nulo, sai da função
+    if (!fp) return;
 
     while (ocorrencia) {
-    fwrite(&ocorrencia->ocorrencia, sizeof(ocorrencia_t), 1, fp);
-    ocorrencia = ocorrencia->prox;
+        fwrite(&ocorrencia->ocorrencia, sizeof(ocorrencia_t), 1, fp);
+        ocorrencia = ocorrencia->prox;
     }
 
     fclose(fp);
@@ -39,15 +39,14 @@ void escrever_dados_ocorrencias(no_ocorrencia_t *ocorrencia)
 
 void ler_dados_viaturas(controle_lista_viatura_t *controle)
 {
-    viatura_t viatura_temp; //deixara de existir ao final da execução da função, sairá da pilha
+    viatura_t viatura_temp;
     no_viatura_t *no_viatura = NULL;
     FILE *fp = NULL;
 
     fp = fopen(ARQ_VIATURAS, "rb");
 
     if (!fp) return;
-
-    //Leitura em si do arquivo binario//Cópia do que foi salvo para nóvas variáveis
+ 
     while(!feof(fp)) {
         fread(&viatura_temp, sizeof(viatura_t), 1, fp);
         if (!feof(fp)){

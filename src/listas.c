@@ -35,7 +35,7 @@ no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia)
 
     novo_no = malloc(sizeof(no_ocorrencia_t));
     
-    novo_no->ocorrencia = ocorrencia; //atribuindo o que foi passado no parâmetro ocorrencia para dentro do nó na seção ocorrencia
+    novo_no->ocorrencia = ocorrencia;
     novo_no->prox = NULL;
 
     return novo_no;
@@ -137,22 +137,22 @@ ocorrencia_t criar_nova_ocorrencia(no_ocorrencia_t *lista)
 
 void inserir_no_viatura_lista(controle_lista_viatura_t *aux, no_viatura_t *no_viatura)
 {
-    if (!aux->primeiro && !aux->ultimo) {
+    if (!aux->primeiro && !aux->ultimo) { //verifica se a lista está vazia
         aux->primeiro = aux->ultimo = no_viatura;
     }
-    else {
-        aux->ultimo->prox = no_viatura; //coloca o novo nó após o antigo ultimo
-        aux->ultimo = no_viatura; // faz com que o ponteiro ultimo aponte para o ultimo nó inserido
+    else { //caso a lista já tenha nós, inserção pelo final
+        aux->ultimo->prox = no_viatura; 
+        aux->ultimo = no_viatura; 
     }
 }
 
 void inserir_no_ocorrencia_lista(controle_lista_ocorrencia_t *aux, no_ocorrencia_t *no_ocorrencia)
 {
      if (!aux->primeiro && !aux->ultimo) { //verifica se a lista está vazia
-        aux->primeiro = aux->ultimo = no_ocorrencia; //se está vazia, insere o novo nó e faz com que os ponteiros primeiro e ultimo apontem para ele.
+        aux->primeiro = aux->ultimo = no_ocorrencia; 
     }
-    else { //caso a lista já tenha nós
-        aux->ultimo->prox = no_ocorrencia; //coloca o novo nó após o antigo ultimo
-        aux->ultimo = no_ocorrencia; // faz com que o ponteiro ultimo aponte para o ultimo nó inserido
+    else { //caso a lista já tenha nós, inserção pelo final
+        aux->ultimo->prox = no_ocorrencia; 
+        aux->ultimo = no_ocorrencia; 
     }
 }

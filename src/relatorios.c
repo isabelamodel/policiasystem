@@ -78,7 +78,7 @@ void listar_ocorrencias(no_ocorrencia_t *lista, FILE *saida)
     }
 
 
-    while (lista) { //enquanto lista aponta para um endereço válido, ou seja, diferente de null
+    while (lista) {
         mostrar_dados_ocorrencia(lista->ocorrencia, saida);
         lista = lista->prox;
     }
