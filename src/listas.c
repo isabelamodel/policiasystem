@@ -44,7 +44,7 @@ no_ocorrencia_t *novo_no_ocorrencia(ocorrencia_t ocorrencia)
 viatura_t criar_nova_viatura(no_viatura_t *lista)
 {
     viatura_t viatura;
-    no_viatura_t *id;
+    no_viatura_t *id = NULL;
 
     printf("--> INCLUSÃO DE VIATURA <--\n");
     
@@ -91,13 +91,13 @@ viatura_t criar_nova_viatura(no_viatura_t *lista)
 
 ocorrencia_t criar_nova_ocorrencia(no_ocorrencia_t *lista)
 {
-    no_ocorrencia_t *id;
+    no_ocorrencia_t *id = NULL;
     ocorrencia_t ocorrencia;
     int data;
 
     printf("--> INCLUSÃO DE OCORRÊNCIA <--\n");
     do {
-        printf("ID da ocorrência..........: ");
+        printf("ID da ocorrência............: ");
         scanf("%i", &ocorrencia.id);
         getchar();
         id = localizar_ocorrencias_id_recursiva(lista, ocorrencia.id);
@@ -107,7 +107,7 @@ ocorrencia_t criar_nova_ocorrencia(no_ocorrencia_t *lista)
     } while (id);
 
     printf("Tipo (Assalto, Latrocínio, "
-            "Roubo, Furto, Acidente de trânsito, "
+            "Roubo,\nFurto, Acidente de trânsito, "
             "Outro): ");
     fgets(ocorrencia.tipo, T_STR, stdin);
     retirar_enter(ocorrencia.tipo);
@@ -122,7 +122,7 @@ ocorrencia_t criar_nova_ocorrencia(no_ocorrencia_t *lista)
 
     } while (!data);
 
-    printf("Autor da ocorrência.............: ");
+    printf("Autor da ocorrência.........: ");
     fgets(ocorrencia.autor, T_STR, stdin);
     retirar_enter(ocorrencia.autor);
     tornar_maiuscula(ocorrencia.autor);
@@ -140,7 +140,7 @@ void inserir_no_viatura_lista(controle_lista_viatura_t *aux, no_viatura_t *no_vi
     if (!aux->primeiro && !aux->ultimo) { //verifica se a lista está vazia
         aux->primeiro = aux->ultimo = no_viatura;
     }
-    else { //caso a lista já tenha nós, inserção pelo final
+    else { //inserção pelo final
         aux->ultimo->prox = no_viatura; 
         aux->ultimo = no_viatura; 
     }
@@ -148,10 +148,10 @@ void inserir_no_viatura_lista(controle_lista_viatura_t *aux, no_viatura_t *no_vi
 
 void inserir_no_ocorrencia_lista(controle_lista_ocorrencia_t *aux, no_ocorrencia_t *no_ocorrencia)
 {
-     if (!aux->primeiro && !aux->ultimo) { //verifica se a lista está vazia
+     if (!aux->primeiro && !aux->ultimo) {
         aux->primeiro = aux->ultimo = no_ocorrencia; 
     }
-    else { //caso a lista já tenha nós, inserção pelo final
+    else { 
         aux->ultimo->prox = no_ocorrencia; 
         aux->ultimo = no_ocorrencia; 
     }

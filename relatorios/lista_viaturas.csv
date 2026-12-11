@@ -1,1 +1,4 @@
 ID; Tipo; Fabricante; Modelo; Ano de fabricação; Valor aquisição; Status
+1;MOTO;YAMAHA;CG;2020;20000.00;ATIVA
+2;CARRO;GM;S10;2018;90000.00;ATIVA
+3;CARRO;TOYOTA;HILUX;2021;150000.00;ATIVA

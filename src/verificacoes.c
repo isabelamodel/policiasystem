@@ -93,7 +93,7 @@ int verificacao_tipo_ocorrencia_atendida(no_ocorrencia_t *lista, char *tipo)
 {
     for (; lista != NULL; lista = lista->prox){
         if (lista->ocorrencia.status == 0 && (!strcmp(lista->ocorrencia.tipo, tipo))) return 1;
-        
+       
     }
 
     return 0;
