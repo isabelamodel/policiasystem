@@ -61,7 +61,7 @@ void ler_dados_viaturas(controle_lista_viatura_t *controle)
 void ler_dados_ocorrencias(controle_lista_ocorrencia_t *controle)
 {
     ocorrencia_t ocorrencia_temp;
-    no_ocorrencia_t *no_ocorrencia = NULL; //é ponteiro pois o malloc devolve um endereço que precisa ser salvo em um ponteiro, ao alocar espaço na memória
+    no_ocorrencia_t *no_ocorrencia = NULL; 
     FILE *fp = NULL;
 
     fp = fopen(ARQ_OCORRENCIAS, "rb");
